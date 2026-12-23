@@ -1,0 +1,23 @@
+{
+  "name": "pigee-shipping",
+  "displayName": "Pigee Shipping",
+  "version": "0.1.0",
+  "description": "Get parcel shipping prices, book domestic and international deliveries and track them with Pigee, from a conversation. Payment is made on Pigee's own checkout page.",
+  "author": {
+    "name": "Pigee Inc.",
+    "url": "https://pigeepost.com"
+  },
+  "homepage": "https://pigeepost.com",
+  "privacyPolicyUrl": "https://pigeepost.com/privacy-policy/",
+  "repository": "https://github.com/PigeeInc/pigee-claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "shipping",
+    "parcel",
+    "courier",
+    "international shipping",
+    "customs",
+    "tracking",
+    "ecommerce"
+  ]
+}
