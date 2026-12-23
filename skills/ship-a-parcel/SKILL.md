@@ -29,29 +29,29 @@ If the tool finds no price, tell the user and offer to ask Pigee's delivery part
 
 When the user wants to go ahead, call `get_exact_prices`. The first time, Claude shows a Connect card and the user signs in to Pigee or creates a free account. Do not ask for their password or any sign-in details in the chat.
 
-Pass the `quote_ref`. After sign-in, carry on from where the user was: do not ask again for the route, weight, size or anything else they have already given. Ask only for what is still missing.
+Pass the `quote_ref`. After sign-in, carry on from where the user was: do not ask again for the route, weight, size or anything else they have already given. Ask only for what is still missing: the tool lists it in `still_needed`, and it can be called again with a few details at a time.
 
 If the user would rather finish on Pigee's website, or sign-in is interrupted, give them the `continue_url` from the quote. It opens the same shipment with their details filled in.
 
-Still needed for both sender and recipient: name, street address, town, post code, country, phone number, and an email for the recipient if they have one. Collect what is in the parcel and its value. For a parcel that crosses a border, follow the `prepare-international-shipment` skill for the contents.
+Still needed for both sender and recipient: name, street address, town, post code, country, phone number, and an email for the recipient if they have one. Leave the post code out only for a country that has none. Collect what is in the parcel and its value, and ask whether it holds batteries, liquids, food or plants, medicines, alcohol, magnets or anything that must stay cold. Never answer that for the user. For a parcel that crosses a border, follow the `prepare-international-shipment` skill for the contents.
 
 Show the exact options. If a price differs from the indicative one, say which detail changed it (for example the full post code or the size).
 
 ## 3. Checkout
 
-Ask which service the user wants. Confirm the route, the parcel and the price back to them in one or two lines, then call `start_checkout` with the `quote_ref`.
+Ask which service the user wants. Confirm the route, the parcel and the price back to them in one or two lines, then call `start_checkout` with the `quote_ref` and that service's `option_key`.
 
 Give them the total and the checkout link, and explain:
 
 - Payment is made on Pigee's page at account.pigeepost.com, not in this chat.
 - Insurance can be added on that page before paying.
-- The link is for them only and expires, so they should use it soon.
+- The link opens only in their own Pigee account and lasts 7 days. The price is checked again there, and any change is shown before they pay.
 
 Do not say the parcel is booked until `get_shipment` shows the order as paid. Until then it is prepared, not booked.
 
 ## 4. When no carrier can price it
 
-Offer `request_partner_quote`. It needs sign-in and the same details as an exact price. Explain that delivery partners reply with prices, which usually takes longer than an instant quote. Later, `get_partner_quote_options` shows the prices received for that request.
+If `get_exact_prices` returned a `partner_quote_ref`, the partners have already been asked: tell the user, and do not ask again. Otherwise offer `request_partner_quote`. It needs sign-in and the same details as an exact price. Explain that delivery partners reply with prices, which usually takes longer than an instant quote. Later, `get_partner_quote_options` shows the prices received for that request.
 
 ## Rules
 
