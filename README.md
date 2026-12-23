@@ -20,7 +20,7 @@ Add the plugin, then connect the Pigee connector from the plugin's Connectors ta
 Things to try:
 
 - "How much to send a 2 kg box from London to Lagos?"
-- "Book the cheapest tracked option for this parcel and give me the payment link."
+- "I'd like to send this parcel. Use the cheapest option and give me the payment link."
 - "Where is my parcel? The tracking number is ..."
 
 ## Skills in this plugin
@@ -34,7 +34,7 @@ Things to try:
 
 ## Data
 
-The plugin itself stores nothing. Pigee keeps the parcel details you price for up to 7 days so you can finish the order after signing in; before you sign in, these hold no names or street addresses. Through the Pigee connector at `mcp.pigeepost.com`, Claude sends Pigee only what a shipment needs: the route, the parcel's weight and size, and, once you sign in and book, the sender and recipient addresses and a description and value of the contents. Pigee does not receive the rest of your conversation.
+The plugin itself stores nothing. Pigee keeps a shipment you have not finished for up to 7 days, so you can complete it after signing in; before you sign in, it holds no names or street addresses. Pigee also keeps a record of prices asked for, without your identity. Through the Pigee connector at `mcp.pigeepost.com`, Claude sends Pigee only what a shipment needs: the route, the parcel's weight and size, and, once you sign in and book, the sender and recipient addresses and a description and value of the contents. Pigee does not receive the rest of your conversation.
 
 Pigee's privacy policy: https://pigeepost.com/privacy-policy/
 
