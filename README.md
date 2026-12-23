@@ -15,7 +15,7 @@ Pigee is a platform for domestic and international parcel shipping. This plugin 
 
 ## How to use it
 
-Add the plugin, then connect the Pigee connector from the plugin's Connectors tab. Prices and tracking work straight away. Claude asks you to sign in to Pigee the first time you book or look at your own shipments. If you do not have a Pigee account, you can create one free on the sign-in page.
+Add the plugin, then connect the Pigee connector from the plugin's Connectors tab. Prices and tracking work straight away. Claude asks you to sign in to Pigee the first time you book or look at your own shipments. If you do not have a Pigee account, you can create one free on the sign-in page. The parcel you were pricing is kept, so you carry on where you left off.
 
 Things to try:
 
@@ -34,7 +34,7 @@ Things to try:
 
 ## Data
 
-The plugin itself stores nothing. Through the Pigee connector at `mcp.pigeepost.com`, Claude sends Pigee only what a shipment needs: the route, the parcel's weight and size, and, once you sign in and book, the sender and recipient addresses and a description and value of the contents. Pigee does not receive the rest of your conversation.
+The plugin itself stores nothing. Pigee keeps the parcel details you price for up to 7 days so you can finish the order after signing in; before you sign in, these hold no names or street addresses. Through the Pigee connector at `mcp.pigeepost.com`, Claude sends Pigee only what a shipment needs: the route, the parcel's weight and size, and, once you sign in and book, the sender and recipient addresses and a description and value of the contents. Pigee does not receive the rest of your conversation.
 
 Pigee's privacy policy: https://pigeepost.com/privacy-policy/
 

@@ -21,19 +21,25 @@ Call `get_shipping_quote`. Show the options as a short table: carrier, service, 
 
 Say plainly that these are "from" prices and that the exact price is confirmed with the full addresses before payment. If an option is marked as an estimate, say so.
 
+The answer includes a `quote_ref`. Keep it and pass it to every later tool call for this parcel, so the details the user has already given are kept when they sign in or create an account.
+
 If the tool finds no price, tell the user and offer to ask Pigee's delivery partners for a quote (stage 4).
 
 ## 2. Exact price (sign-in needed)
 
 When the user wants to go ahead, call `get_exact_prices`. The first time, Claude shows a Connect card and the user signs in to Pigee or creates a free account. Do not ask for their password or any sign-in details in the chat.
 
-Collect for both sender and recipient: name, street address, town, post code, country, phone number, and an email for the recipient if they have one. Collect what is in the parcel and its value. For a parcel that crosses a border, follow the `prepare-international-shipment` skill for the contents.
+Pass the `quote_ref`. After sign-in, carry on from where the user was: do not ask again for the route, weight, size or anything else they have already given. Ask only for what is still missing.
+
+If the user would rather finish on Pigee's website, or sign-in is interrupted, give them the `continue_url` from the quote. It opens the same shipment with their details filled in.
+
+Still needed for both sender and recipient: name, street address, town, post code, country, phone number, and an email for the recipient if they have one. Collect what is in the parcel and its value. For a parcel that crosses a border, follow the `prepare-international-shipment` skill for the contents.
 
 Show the exact options. If a price differs from the indicative one, say which detail changed it (for example the full post code or the size).
 
 ## 3. Checkout
 
-Ask which service the user wants. Confirm the route, the parcel and the price back to them in one or two lines, then call `start_checkout`.
+Ask which service the user wants. Confirm the route, the parcel and the price back to them in one or two lines, then call `start_checkout` with the `quote_ref`.
 
 Give them the total and the checkout link, and explain:
 
