@@ -17,6 +17,8 @@ Pigee is a platform for domestic and international parcel shipping. This plugin 
 
 Add the plugin, then connect the Pigee connector from the plugin's Connectors tab. Prices and tracking work straight away. Claude asks you to sign in to Pigee the first time you book or look at your own shipments. If you do not have a Pigee account, you can create one free on the sign-in page. The parcel you were pricing is kept, so you carry on where you left off.
 
+Step-by-step help: https://pigeepost.com/claude/
+
 Things to try:
 
 - "How much to send a 2 kg box from London to Lagos?"

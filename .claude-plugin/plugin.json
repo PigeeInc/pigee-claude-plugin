@@ -2,7 +2,7 @@
   "name": "pigee-shipping",
   "displayName": "Pigee Shipping",
   "version": "0.1.0",
-  "description": "Get parcel shipping prices, book domestic and international deliveries and track them with Pigee, from a conversation. Payment is made on Pigee's own checkout page.",
+  "description": "Get parcel shipping prices, prepare domestic and international deliveries, and track them. You pay on Pigee's own checkout.",
   "author": {
     "name": "Pigee Inc.",
     "url": "https://pigeepost.com"

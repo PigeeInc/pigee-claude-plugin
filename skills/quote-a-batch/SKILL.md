@@ -26,12 +26,13 @@ Each row needs: from town and country, to town and country, weight, and parcel t
 
 One table, one row per parcel:
 
-| Ref | To | Weight | Cheapest option | Price | Delivery time | Fastest option | Price |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| Ref | To | Weight | Cheapest option | Price | Delivery time |
+| --- | --- | --- | --- | --- | --- |
 
 - Use the user's own order reference if the list has one.
 - Show the currency on every price. Do not convert currencies yourself.
 - Mark estimates as estimates.
+- Fill in a delivery time only where the tool gives one. Carriers often give none, so leave the cell empty rather than guess, and do not call any option the fastest unless the tool's delivery times show it.
 - Put rows with no price at the bottom with the reason the tool gave.
 
 Under the table, give the total of the cheapest options, worked out by adding the listed prices, and say how many rows it covers. If prices are in more than one currency, give one total per currency.
