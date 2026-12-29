@@ -9,6 +9,9 @@
   },
   "homepage": "https://pigeepost.com",
   "privacyPolicyUrl": "https://pigeepost.com/privacy-policy/",
+  "documentationUrl": "https://pigeepost.com/claude/",
+  "supportUrl": "https://pigeepost.com/support/",
+  "termsOfServiceUrl": "https://pigeepost.com/terms-conditions/",
   "repository": "https://github.com/PigeeInc/pigee-claude-plugin",
   "license": "MIT",
   "keywords": [
